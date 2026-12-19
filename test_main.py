@@ -95,3 +95,11 @@ def test_fifty_fifty_works_only_once(type_in, capsys):
     type_in("50", "50", "q")
     main.play()
     assert capsys.readouterr().out.count("already used") == 1
+
+
+def test_options_removed_by_the_fifty_fifty_cannot_be_picked(type_in, capsys):
+    # All four letters are typed; the two removed ones are refused and the game goes on
+    type_in("50", "a", "b", "c", "d", "q")
+    main.random.seed(0)
+    main.play()
+    assert "removed that option" in capsys.readouterr().out

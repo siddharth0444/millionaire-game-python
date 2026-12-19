@@ -58,17 +58,22 @@ def play():
     lifeline_left = True
     for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
         show_question(number, question, prize)
+        options = question["options"]
+        left = set(options)
         choice = read_choice()
-        while choice == "50":
-            if lifeline_left:
+        while choice == "50" or (choice != "quit" and options[choice] not in left):
+            if choice != "50":
+                print("The 50:50 removed that option.")
+            elif lifeline_left:
                 lifeline_left = False
-                show_options(question["options"], fifty_fifty(question))
+                left = fifty_fifty(question)
+                show_options(options, left)
             else:
                 print("You have already used your 50:50.")
             choice = read_choice()
         if choice == "quit":
             return winnings
-        if question["options"][choice] == question["answer"]:
+        if options[choice] == question["answer"]:
             print("Correct Answer")
         else:
             print(f"Incorrect, the correct answer was {question['answer']}")
