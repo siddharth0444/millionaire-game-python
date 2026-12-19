@@ -20,13 +20,18 @@ def show_question(number, question, prize):
 
 
 def read_choice():
-    """Ask until the player picks an option, and return its position from 0 to 3."""
+    """Ask until the player picks an option, and return its position from 0 to 3.
+
+    Return "quit" if the player would rather stop.
+    """
     while True:
-        choice = input("Your answer (a, b, c or d): ").strip().lower()
+        choice = input("Your answer (a, b, c or d, or q to quit): ").strip().lower()
         if choice in ("1", "2", "3", "4"):
             return int(choice) - 1
         if choice in ("a", "b", "c", "d"):
             return "abcd".index(choice)
+        if choice == "q":
+            return "quit"
         print("That is not one of the options.")
 
 
@@ -37,6 +42,8 @@ def play():
     for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
         show_question(number, question, prize)
         choice = read_choice()
+        if choice == "quit":
+            return winnings
         if question["options"][choice] == question["answer"]:
             print("Correct Answer")
         else:

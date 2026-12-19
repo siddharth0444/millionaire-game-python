@@ -76,3 +76,8 @@ def wrong_letter(question):
 def test_a_wrong_answer_drops_to_the_last_safe_prize(type_in, number_right, expected):
     type_in(*correct_letters()[:number_right], wrong_letter(QUESTIONS[number_right]))
     assert main.play() == expected
+
+
+def test_quitting_keeps_the_money_won_so_far(type_in):
+    type_in(*correct_letters()[:2], "q")
+    assert main.play() == PRIZES[1]
