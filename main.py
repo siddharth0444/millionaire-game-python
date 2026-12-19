@@ -26,7 +26,7 @@ for question, prize in zip(questions, prizes):
     if(question[5] == a):
         print("Correct Answer")
     else:
-        print(f"Incorrect, the correct answer was {question[5]}")
+        print(f"Incorrect, the correct answer was {'abcd'[question[5] - 1]}. {question[question[5]]}")
         print("Better luck next time!")
         break 
     print(f"You won {prize}")
