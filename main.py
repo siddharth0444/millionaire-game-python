@@ -10,9 +10,11 @@ def show_question(question):
 def read_choice():
     """Ask until the player picks an option, and return its position from 0 to 3."""
     while True:
-        choice = input("Enter your answer. 1 for a, 2 for b, 3 for c, 4 for d\n").strip()
+        choice = input("Your answer (a, b, c or d): ").strip().lower()
         if choice in ("1", "2", "3", "4"):
             return int(choice) - 1
+        if choice in ("a", "b", "c", "d"):
+            return "abcd".index(choice)
         print("That is not one of the options.")
 
 

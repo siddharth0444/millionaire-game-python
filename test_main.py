@@ -32,3 +32,9 @@ def type_in(monkeypatch):
 def test_read_choice_asks_until_it_gets_an_option(type_in):
     type_in("", "hello", "0", "5", "2")
     assert main.read_choice() == 1
+
+
+@pytest.mark.parametrize("typed, position", [("a", 0), ("D", 3), (" c ", 2), ("1", 0)])
+def test_read_choice_accepts_letters_and_numbers(type_in, typed, position):
+    type_in(typed)
+    assert main.read_choice() == position
