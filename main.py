@@ -1,3 +1,5 @@
+import random
+
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 
@@ -12,26 +14,40 @@ def format_money(amount):
     return "₹" + ",".join(groups)
 
 
+def show_options(options, left=None):
+    """List the options, or only the ones still left after a 50:50."""
+    for letter, option in zip("abcd", options):
+        if left is None or option in left:
+            print(f"{letter}. {option}")
+
+
 def show_question(number, question, prize):
     print(f"\nQuestion {number} of {len(QUESTIONS)}, for {format_money(prize)}")
     print(question["question"])
-    for letter, option in zip("abcd", question["options"]):
-        print(f"{letter}. {option}")
+    show_options(question["options"])
+
+
+def fifty_fifty(question):
+    """Return the two options left after removing two wrong ones."""
+    wrong = [option for option in question["options"] if option != question["answer"]]
+    return {question["answer"], random.choice(wrong)}
 
 
 def read_choice():
     """Ask until the player picks an option, and return its position from 0 to 3.
 
-    Return "quit" if the player would rather stop.
+    Return "quit" to stop, or "50" to use the 50:50 lifeline.
     """
     while True:
-        choice = input("Your answer (a, b, c or d, or q to quit): ").strip().lower()
+        choice = input("Your answer (a, b, c or d, 50 for 50:50, q to quit): ").strip().lower()
         if choice in ("1", "2", "3", "4"):
             return int(choice) - 1
         if choice in ("a", "b", "c", "d"):
             return "abcd".index(choice)
         if choice == "q":
             return "quit"
+        if choice == "50":
+            return "50"
         print("That is not one of the options.")
 
 
@@ -39,9 +55,17 @@ def play():
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
     safe = 0
+    lifeline_left = True
     for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
         show_question(number, question, prize)
         choice = read_choice()
+        while choice == "50":
+            if lifeline_left:
+                lifeline_left = False
+                show_options(question["options"], fifty_fifty(question))
+            else:
+                print("You have already used your 50:50.")
+            choice = read_choice()
         if choice == "quit":
             return winnings
         if question["options"][choice] == question["answer"]:

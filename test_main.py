@@ -81,3 +81,17 @@ def test_a_wrong_answer_drops_to_the_last_safe_prize(type_in, number_right, expe
 def test_quitting_keeps_the_money_won_so_far(type_in):
     type_in(*correct_letters()[:2], "q")
     assert main.play() == PRIZES[1]
+
+
+def test_fifty_fifty_leaves_the_answer_and_one_wrong_option():
+    for question in QUESTIONS:
+        left = main.fifty_fifty(question)
+        assert len(left) == 2
+        assert question["answer"] in left
+        assert left <= set(question["options"])
+
+
+def test_fifty_fifty_works_only_once(type_in, capsys):
+    type_in("50", "50", "q")
+    main.play()
+    assert capsys.readouterr().out.count("already used") == 1
