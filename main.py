@@ -7,11 +7,20 @@ def show_question(question):
         print(f"{letter}. {option}")
 
 
+def read_choice():
+    """Ask until the player picks an option, and return its position from 0 to 3."""
+    while True:
+        choice = input("Enter your answer. 1 for a, 2 for b, 3 for c, 4 for d\n").strip()
+        if choice in ("1", "2", "3", "4"):
+            return int(choice) - 1
+        print("That is not one of the options.")
+
+
 def play():
     for question, prize in zip(QUESTIONS, PRIZES):
         show_question(question)
-        choice = int(input("Enter your answer. 1 for a, 2 for b, 3 for c, 4 for d\n"))
-        if question["options"][choice - 1] == question["answer"]:
+        choice = read_choice()
+        if question["options"][choice] == question["answer"]:
             print("Correct Answer")
         else:
             print(f"Incorrect, the correct answer was {question['answer']}")
