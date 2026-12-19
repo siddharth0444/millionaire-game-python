@@ -1,6 +1,17 @@
 from questions import PRIZES, QUESTIONS
 
 
+def format_money(amount):
+    """Write an amount the Indian way, so 100000 becomes ₹1,00,000."""
+    digits = str(amount)
+    groups = [digits[-3:]]
+    digits = digits[:-3]
+    while digits:
+        groups.insert(0, digits[-2:])
+        digits = digits[:-2]
+    return "₹" + ",".join(groups)
+
+
 def show_question(question):
     print(question["question"])
     for letter, option in zip("abcd", question["options"]):
@@ -28,7 +39,7 @@ def play():
             print(f"Incorrect, the correct answer was {question['answer']}")
             print("Better luck next time!")
             break
-        print(f"You won {prize}")
+        print(f"You won {format_money(prize)}")
 
 
 if __name__ == "__main__":

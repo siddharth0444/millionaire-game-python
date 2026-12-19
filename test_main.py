@@ -38,3 +38,11 @@ def test_read_choice_asks_until_it_gets_an_option(type_in):
 def test_read_choice_accepts_letters_and_numbers(type_in, typed, position):
     type_in(typed)
     assert main.read_choice() == position
+
+
+@pytest.mark.parametrize(
+    "amount, expected",
+    [(0, "₹0"), (500, "₹500"), (45000, "₹45,000"), (100000, "₹1,00,000"), (60000000, "₹6,00,00,000")],
+)
+def test_format_money(amount, expected):
+    assert main.format_money(amount) == expected
