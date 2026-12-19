@@ -35,4 +35,6 @@ This project focuses on practicing Python fundamentals through a fun and interac
 Make sure Python is installed on your system.
 
 ```bash
-python quiz_game.py
+python main.py
+```
+
