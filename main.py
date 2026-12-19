@@ -12,7 +12,8 @@ def format_money(amount):
     return "₹" + ",".join(groups)
 
 
-def show_question(question):
+def show_question(number, question, prize):
+    print(f"\nQuestion {number} of {len(QUESTIONS)}, for {format_money(prize)}")
     print(question["question"])
     for letter, option in zip("abcd", question["options"]):
         print(f"{letter}. {option}")
@@ -30,8 +31,8 @@ def read_choice():
 
 
 def play():
-    for question, prize in zip(QUESTIONS, PRIZES):
-        show_question(question)
+    for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
+        show_question(number, question, prize)
         choice = read_choice()
         if question["options"][choice] == question["answer"]:
             print("Correct Answer")
