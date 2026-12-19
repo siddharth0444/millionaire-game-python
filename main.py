@@ -44,6 +44,7 @@ def play():
             return 0
         winnings = prize
         print(f"You have {format_money(winnings)}")
+    print("You answered every question. Congratulations!")
     return winnings
 
 
