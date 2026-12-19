@@ -84,4 +84,7 @@ def play():
 
 
 if __name__ == "__main__":
-    print(f"You leave with {format_money(play())}")
+    try:
+        print(f"You leave with {format_money(play())}")
+    except (KeyboardInterrupt, EOFError):
+        print("\nGame ended. Thanks for playing!")
