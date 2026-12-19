@@ -46,3 +46,18 @@ def test_read_choice_accepts_letters_and_numbers(type_in, typed, position):
 )
 def test_format_money(amount, expected):
     assert main.format_money(amount) == expected
+
+
+def correct_letters():
+    """The right answer to every question, as the letter a player would type."""
+    return ["abcd"[q["options"].index(q["answer"])] for q in QUESTIONS]
+
+
+def test_answering_everything_wins_the_top_prize(type_in):
+    type_in(*correct_letters())
+    assert main.play() == PRIZES[-1]
+
+
+def test_a_wrong_first_answer_wins_nothing(type_in):
+    type_in("a")
+    assert main.play() == 0

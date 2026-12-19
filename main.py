@@ -31,6 +31,8 @@ def read_choice():
 
 
 def play():
+    """Play one game and return the prize money the player leaves with."""
+    winnings = 0
     for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
         show_question(number, question, prize)
         choice = read_choice()
@@ -39,9 +41,11 @@ def play():
         else:
             print(f"Incorrect, the correct answer was {question['answer']}")
             print("Better luck next time!")
-            break
-        print(f"You won {format_money(prize)}")
+            return 0
+        winnings = prize
+        print(f"You have {format_money(winnings)}")
+    return winnings
 
 
 if __name__ == "__main__":
-    play()
+    print(f"You leave with {format_money(play())}")
