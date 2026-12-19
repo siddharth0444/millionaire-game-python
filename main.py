@@ -1,4 +1,4 @@
-from questions import PRIZES, QUESTIONS
+from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 
 def format_money(amount):
@@ -33,6 +33,7 @@ def read_choice():
 def play():
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
+    safe = 0
     for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
         show_question(number, question, prize)
         choice = read_choice()
@@ -41,9 +42,12 @@ def play():
         else:
             print(f"Incorrect, the correct answer was {question['answer']}")
             print("Better luck next time!")
-            return 0
+            return safe
         winnings = prize
         print(f"You have {format_money(winnings)}")
+        if prize in SAFE_PRIZES:
+            safe = prize
+            print("This amount is now safe, even if you get a question wrong.")
     print("You answered every question. Congratulations!")
     return winnings
 

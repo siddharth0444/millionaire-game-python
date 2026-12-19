@@ -71,3 +71,6 @@ PRIZES = [
     5_000_000,
     6_000_000,
 ]
+
+# Once a player wins one of these prizes, a wrong answer can't take it away
+SAFE_PRIZES = [450_000, 3_000_000]

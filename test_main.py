@@ -1,7 +1,7 @@
 import pytest
 
 import main
-from questions import PRIZES, QUESTIONS
+from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 
 def test_every_question_has_a_prize():
@@ -61,3 +61,18 @@ def test_answering_everything_wins_the_top_prize(type_in):
 def test_a_wrong_first_answer_wins_nothing(type_in):
     type_in("a")
     assert main.play() == 0
+
+
+def test_safe_prizes_are_on_the_ladder():
+    assert set(SAFE_PRIZES) <= set(PRIZES)
+
+
+def wrong_letter(question):
+    """The first wrong option of a question."""
+    return next(x for x, option in zip("abcd", question["options"]) if option != question["answer"])
+
+
+@pytest.mark.parametrize("number_right, expected", [(3, 0), (4, 450_000), (7, 450_000), (8, 3_000_000)])
+def test_a_wrong_answer_drops_to_the_last_safe_prize(type_in, number_right, expected):
+    type_in(*correct_letters()[:number_right], wrong_letter(QUESTIONS[number_right]))
+    assert main.play() == expected
