@@ -95,8 +95,11 @@ def play(questions=QUESTIONS):
 
 
 def main():
-    winnings = play([shuffle_options(question) for question in QUESTIONS])
-    print(f"You leave with {format_money(winnings)}")
+    while True:
+        winnings = play([shuffle_options(question) for question in QUESTIONS])
+        print(f"You leave with {format_money(winnings)}")
+        if input("\nPress Enter to play again, or q to quit: ").strip().lower() == "q":
+            break
 
 
 if __name__ == "__main__":
