@@ -14,6 +14,13 @@ def format_money(amount):
     return "₹" + ",".join(groups)
 
 
+def show_prizes(current):
+    """List the prizes from the top down, marking the safe ones and the one being played for."""
+    for prize in reversed(PRIZES):
+        marker = ">" if prize == current else " "
+        print(f"{marker} {format_money(prize)}{'  (safe)' if prize in SAFE_PRIZES else ''}")
+
+
 def shuffle_options(question):
     """Return a copy of the question with its options in a new order."""
     options = question["options"]
@@ -56,22 +63,22 @@ def audience_poll(question, left):
 def read_choice():
     """Ask until the player picks an option, and return its position from 0 to 3.
 
-    Return "quit" to stop, or "50" or "poll" to use a lifeline.
+    Return "quit" to stop, "50" or "poll" to use a lifeline, or "prizes" to see the ladder.
     """
     while True:
-        choice = input("Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, q to quit): ").strip().lower()
+        choice = input("Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, prizes, q to quit): ").strip().lower()
         if choice in ("1", "2", "3", "4"):
             return int(choice) - 1
         if choice in ("a", "b", "c", "d"):
             return "abcd".index(choice)
         if choice == "q":
             return "quit"
-        if choice in ("50", "poll"):
+        if choice in ("50", "poll", "prizes"):
             return choice
         print("That is not one of the options.")
 
 
-def ask(question, lifelines):
+def ask(question, prize, lifelines):
     """Return the position of the option the player settles on, or "quit".
 
     Lifelines are removed from the given set as they are used.
@@ -82,7 +89,9 @@ def ask(question, lifelines):
         choice = read_choice()
         if choice == "quit":
             return choice
-        if choice in ("50", "poll"):
+        if choice == "prizes":
+            show_prizes(prize)
+        elif choice in ("50", "poll"):
             if choice not in lifelines:
                 print(f"You have already used your {'50:50' if choice == '50' else 'audience poll'}.")
                 continue
@@ -106,7 +115,7 @@ def play(questions=QUESTIONS):
     lifelines = {"50", "poll"}
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
         show_question(number, len(questions), question, prize, safe)
-        choice = ask(question, lifelines)
+        choice = ask(question, prize, lifelines)
         if choice == "quit":
             return winnings
         if question["options"][choice] == question["answer"]:

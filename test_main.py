@@ -168,3 +168,12 @@ def test_the_audience_poll_works_only_once(type_in, capsys):
     out = capsys.readouterr().out
     assert out.count("already used your audience poll") == 1
     assert "already used your 50:50" not in out
+
+
+def test_the_prize_ladder_marks_the_current_and_safe_prizes(type_in, capsys):
+    type_in("prizes", "q")
+    main.play()
+    lines = capsys.readouterr().out.splitlines()
+    assert "> ₹1,00,000" in lines
+    assert "  ₹4,50,000  (safe)" in lines
+    assert sum(line.startswith(">") for line in lines) == 1
