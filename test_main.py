@@ -106,12 +106,21 @@ def test_options_removed_by_the_fifty_fifty_cannot_be_picked(type_in, capsys):
 
 
 def test_main_says_how_much_the_player_leaves_with(type_in, capsys):
-    type_in(correct_letters()[0], "q")
+    type_in("q")
     main.main()
-    assert "You leave with ₹1,00,000" in capsys.readouterr().out
+    assert "You leave with ₹0" in capsys.readouterr().out
 
 
 def test_play_asks_only_the_questions_it_is_given(type_in, capsys):
     type_in(*correct_letters()[:2])
     assert main.play(QUESTIONS[:2]) == PRIZES[1]
     assert "Question 2 of 2" in capsys.readouterr().out
+
+
+def test_shuffling_keeps_the_same_options_and_leaves_the_original_alone():
+    question = QUESTIONS[0]
+    before = list(question["options"])
+    orders = {tuple(main.shuffle_options(question)["options"]) for _ in range(200)}
+    assert len(orders) > 1
+    assert all(sorted(order) == sorted(before) for order in orders)
+    assert question["options"] == before

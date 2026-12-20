@@ -14,6 +14,12 @@ def format_money(amount):
     return "₹" + ",".join(groups)
 
 
+def shuffle_options(question):
+    """Return a copy of the question with its options in a new order."""
+    options = question["options"]
+    return {**question, "options": random.sample(options, len(options))}
+
+
 def show_options(options, left=None):
     """List the options, or only the ones still left after a 50:50."""
     for letter, option in zip("abcd", options):
@@ -89,7 +95,8 @@ def play(questions=QUESTIONS):
 
 
 def main():
-    print(f"You leave with {format_money(play())}")
+    winnings = play([shuffle_options(question) for question in QUESTIONS])
+    print(f"You leave with {format_money(winnings)}")
 
 
 if __name__ == "__main__":
