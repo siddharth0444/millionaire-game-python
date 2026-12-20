@@ -145,3 +145,26 @@ def test_the_safe_amount_is_shown_once_there_is_one(type_in, capsys):
     main.play()
     # Won with question 4, so shown for questions 5 and 6
     assert capsys.readouterr().out.count("₹4,50,000 is safe") == 2
+
+
+def test_the_audience_votes_only_for_the_options_left():
+    question = QUESTIONS[0]
+    left = main.fifty_fifty(question)
+    votes = main.audience_poll(question, left)
+    assert set(votes) == left
+    assert sum(votes.values()) == 100
+
+
+def test_the_audience_usually_favours_the_answer():
+    main.random.seed(0)
+    question = QUESTIONS[0]
+    polls = [main.audience_poll(question, question["options"]) for _ in range(100)]
+    assert sum(max(votes, key=votes.get) == question["answer"] for votes in polls) > 90
+
+
+def test_the_audience_poll_works_only_once(type_in, capsys):
+    type_in("poll", "poll", "50", "q")
+    main.play()
+    out = capsys.readouterr().out
+    assert out.count("already used your audience poll") == 1
+    assert "already used your 50:50" not in out

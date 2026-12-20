@@ -41,21 +41,33 @@ def fifty_fifty(question):
     return {question["answer"], random.choice(wrong)}
 
 
+def audience_poll(question, left):
+    """Return how many of 100 people vote for each option still left.
+
+    Each person is three times as likely to pick the answer as any one wrong option,
+    so the audience is usually right, but not always.
+    """
+    options = [option for option in question["options"] if option in left]
+    weights = [3 if option == question["answer"] else 1 for option in options]
+    votes = random.choices(options, weights, k=100)
+    return {option: votes.count(option) for option in options}
+
+
 def read_choice():
     """Ask until the player picks an option, and return its position from 0 to 3.
 
-    Return "quit" to stop, or "50" to use the 50:50 lifeline.
+    Return "quit" to stop, or "50" or "poll" to use a lifeline.
     """
     while True:
-        choice = input("Your answer (a, b, c or d, 50 for 50:50, q to quit): ").strip().lower()
+        choice = input("Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, q to quit): ").strip().lower()
         if choice in ("1", "2", "3", "4"):
             return int(choice) - 1
         if choice in ("a", "b", "c", "d"):
             return "abcd".index(choice)
         if choice == "q":
             return "quit"
-        if choice == "50":
-            return "50"
+        if choice in ("50", "poll"):
+            return choice
         print("That is not one of the options.")
 
 
@@ -70,13 +82,17 @@ def ask(question, lifelines):
         choice = read_choice()
         if choice == "quit":
             return choice
-        if choice == "50":
+        if choice in ("50", "poll"):
             if choice not in lifelines:
-                print("You have already used your 50:50.")
+                print(f"You have already used your {'50:50' if choice == '50' else 'audience poll'}.")
                 continue
             lifelines.remove(choice)
-            left = fifty_fifty(question)
-            show_options(options, left)
+            if choice == "50":
+                left = fifty_fifty(question)
+                show_options(options, left)
+            else:
+                for option, votes in audience_poll(question, left).items():
+                    print(f"{votes:3}%  {option}")
         elif options[choice] not in left:
             print("The 50:50 removed that option.")
         else:
@@ -87,7 +103,7 @@ def play(questions=QUESTIONS):
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
     safe = 0
-    lifelines = {"50"}
+    lifelines = {"50", "poll"}
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
         show_question(number, len(questions), question, prize, safe)
         choice = ask(question, lifelines)
