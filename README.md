@@ -15,7 +15,7 @@ A command-line quiz game inspired by Kaun Banega Crorepati, made to practise Pyt
 
 ## ▶️ How to run
 
-You need Python 3. There is nothing to install.
+You need Python 3.10 or newer. There is nothing to install.
 
 ```bash
 git clone https://github.com/siddharth0444/millionaire-game-python.git
