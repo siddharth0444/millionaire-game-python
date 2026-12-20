@@ -103,3 +103,9 @@ def test_options_removed_by_the_fifty_fifty_cannot_be_picked(type_in, capsys):
     main.random.seed(0)
     main.play()
     assert "removed that option" in capsys.readouterr().out
+
+
+def test_main_says_how_much_the_player_leaves_with(type_in, capsys):
+    type_in(correct_letters()[0], "q")
+    main.main()
+    assert "You leave with ₹1,00,000" in capsys.readouterr().out
