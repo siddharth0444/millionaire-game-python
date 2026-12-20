@@ -21,8 +21,8 @@ def show_options(options, left=None):
             print(f"{letter}. {option}")
 
 
-def show_question(number, question, prize):
-    print(f"\nQuestion {number} of {len(QUESTIONS)}, for {format_money(prize)}")
+def show_question(number, total, question, prize):
+    print(f"\nQuestion {number} of {total}, for {format_money(prize)}")
     print(question["question"])
     show_options(question["options"])
 
@@ -51,13 +51,13 @@ def read_choice():
         print("That is not one of the options.")
 
 
-def play():
+def play(questions=QUESTIONS):
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
     safe = 0
     lifeline_left = True
-    for number, (question, prize) in enumerate(zip(QUESTIONS, PRIZES), start=1):
-        show_question(number, question, prize)
+    for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
+        show_question(number, len(questions), question, prize)
         options = question["options"]
         left = set(options)
         choice = read_choice()

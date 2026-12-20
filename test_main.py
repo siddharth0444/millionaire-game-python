@@ -109,3 +109,9 @@ def test_main_says_how_much_the_player_leaves_with(type_in, capsys):
     type_in(correct_letters()[0], "q")
     main.main()
     assert "You leave with ₹1,00,000" in capsys.readouterr().out
+
+
+def test_play_asks_only_the_questions_it_is_given(type_in, capsys):
+    type_in(*correct_letters()[:2])
+    assert main.play(QUESTIONS[:2]) == PRIZES[1]
+    assert "Question 2 of 2" in capsys.readouterr().out
