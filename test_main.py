@@ -181,3 +181,11 @@ def test_the_prize_ladder_marks_the_current_and_safe_prizes(type_in, capsys):
 
 def test_every_question_has_a_fact():
     assert all(question["fact"].endswith(".") for question in QUESTIONS)
+
+
+def test_the_fact_is_shown_after_right_and_wrong_answers(type_in, capsys):
+    type_in(correct_letters()[0], wrong_letter(QUESTIONS[1]))
+    main.play()
+    out = capsys.readouterr().out
+    assert QUESTIONS[0]["fact"] in out
+    assert QUESTIONS[1]["fact"] in out

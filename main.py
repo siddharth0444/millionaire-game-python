@@ -119,9 +119,9 @@ def play(questions=QUESTIONS):
         if choice == "quit":
             return winnings
         if question["options"][choice] == question["answer"]:
-            print("Correct Answer")
+            print(f"Correct Answer. {question['fact']}")
         else:
-            print(f"Incorrect, the correct answer was {question['answer']}")
+            print(f"Incorrect, the correct answer was {question['answer']}. {question['fact']}")
             print("Better luck next time!")
             return safe
         winnings = prize
