@@ -130,3 +130,11 @@ def test_main_plays_again_until_the_player_quits(type_in, capsys):
     type_in("q", "", "q", "q")
     main.main()
     assert capsys.readouterr().out.count("You leave with") == 2
+
+
+def test_the_best_prize_is_kept_between_games(monkeypatch, type_in, capsys):
+    prizes = iter([450_000, 0])
+    monkeypatch.setattr(main, "play", lambda questions: next(prizes))
+    type_in("", "q")
+    main.main()
+    assert capsys.readouterr().out.count("Your best so far is ₹4,50,000") == 1

@@ -95,9 +95,13 @@ def play(questions=QUESTIONS):
 
 
 def main():
+    best = None
     while True:
         winnings = play([shuffle_options(question) for question in QUESTIONS])
         print(f"You leave with {format_money(winnings)}")
+        if best is not None:
+            print(f"Your best so far is {format_money(max(best, winnings))}")
+        best = max(best or 0, winnings)
         if input("\nPress Enter to play again, or q to quit: ").strip().lower() == "q":
             break
 
