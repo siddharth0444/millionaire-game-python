@@ -59,29 +59,41 @@ def read_choice():
         print("That is not one of the options.")
 
 
+def ask(question, lifelines):
+    """Return the position of the option the player settles on, or "quit".
+
+    Lifelines are removed from the given set as they are used.
+    """
+    options = question["options"]
+    left = set(options)
+    while True:
+        choice = read_choice()
+        if choice == "quit":
+            return choice
+        if choice == "50":
+            if choice not in lifelines:
+                print("You have already used your 50:50.")
+                continue
+            lifelines.remove(choice)
+            left = fifty_fifty(question)
+            show_options(options, left)
+        elif options[choice] not in left:
+            print("The 50:50 removed that option.")
+        else:
+            return choice
+
+
 def play(questions=QUESTIONS):
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
     safe = 0
-    lifeline_left = True
+    lifelines = {"50"}
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
         show_question(number, len(questions), question, prize, safe)
-        options = question["options"]
-        left = set(options)
-        choice = read_choice()
-        while choice == "50" or (choice != "quit" and options[choice] not in left):
-            if choice != "50":
-                print("The 50:50 removed that option.")
-            elif lifeline_left:
-                lifeline_left = False
-                left = fifty_fifty(question)
-                show_options(options, left)
-            else:
-                print("You have already used your 50:50.")
-            choice = read_choice()
+        choice = ask(question, lifelines)
         if choice == "quit":
             return winnings
-        if options[choice] == question["answer"]:
+        if question["options"][choice] == question["answer"]:
             print("Correct Answer")
         else:
             print(f"Incorrect, the correct answer was {question['answer']}")
