@@ -7,11 +7,13 @@ A command-line quiz game inspired by Kaun Banega Crorepati, made to practise Pyt
 ## 📋 How the game works
 
 1. There are 11 questions with four options each, worth from ₹1,00,000 to ₹60,00,000.
-2. Answer with `a`, `b`, `c` or `d` (or `1` to `4`). Typos are asked again.
+2. Answer with `a`, `b`, `c` or `d` (or `1` to `4`). The options are in a new order every game, and typos are asked again.
 3. A wrong answer ends the game, and you leave with your last safe prize.
 4. ₹4,50,000 and ₹30,00,000 are safe: once you win them, you can't drop below them.
-5. Type `50` once per game to remove two wrong options.
-6. Type `q` to stop and keep everything you have won so far.
+5. You have two lifelines, each usable once per game: `50` removes two wrong options, and `poll` asks an audience of 100, who are usually right.
+6. Type `prizes` to see the prize ladder.
+7. Type `q` to stop and keep everything you have won so far.
+8. Each answer comes with a short fact, and you can play again to beat your best prize.
 
 ## ▶️ How to run
 
@@ -25,7 +27,7 @@ python main.py
 
 ## ➕ Add your own questions
 
-Add the question to `QUESTIONS` in `questions.py`, and a prize for it to `PRIZES`. The tests check that every question has four different options, a valid answer and a prize.
+Add the question, with a one-sentence `fact`, to `QUESTIONS` in `questions.py`, and a prize for it to `PRIZES`. The tests check that every question has four different options, a valid answer, a fact and a prize.
 
 ## 🧪 Tests
 
