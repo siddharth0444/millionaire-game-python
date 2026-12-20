@@ -27,8 +27,10 @@ def show_options(options, left=None):
             print(f"{letter}. {option}")
 
 
-def show_question(number, total, question, prize):
+def show_question(number, total, question, prize, safe):
     print(f"\nQuestion {number} of {total}, for {format_money(prize)}")
+    if safe:
+        print(f"{format_money(safe)} is safe")
     print(question["question"])
     show_options(question["options"])
 
@@ -63,7 +65,7 @@ def play(questions=QUESTIONS):
     safe = 0
     lifeline_left = True
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
-        show_question(number, len(questions), question, prize)
+        show_question(number, len(questions), question, prize, safe)
         options = question["options"]
         left = set(options)
         choice = read_choice()

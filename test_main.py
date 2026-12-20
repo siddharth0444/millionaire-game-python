@@ -138,3 +138,10 @@ def test_the_best_prize_is_kept_between_games(monkeypatch, type_in, capsys):
     type_in("", "q")
     main.main()
     assert capsys.readouterr().out.count("Your best so far is ₹4,50,000") == 1
+
+
+def test_the_safe_amount_is_shown_once_there_is_one(type_in, capsys):
+    type_in(*correct_letters()[:5], "q")
+    main.play()
+    # Won with question 4, so shown for questions 5 and 6
+    assert capsys.readouterr().out.count("₹4,50,000 is safe") == 2
