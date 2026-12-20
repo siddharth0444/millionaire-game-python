@@ -177,3 +177,7 @@ def test_the_prize_ladder_marks_the_current_and_safe_prizes(type_in, capsys):
     assert "> ₹1,00,000" in lines
     assert "  ₹4,50,000  (safe)" in lines
     assert sum(line.startswith(">") for line in lines) == 1
+
+
+def test_every_question_has_a_fact():
+    assert all(question["fact"].endswith(".") for question in QUESTIONS)
