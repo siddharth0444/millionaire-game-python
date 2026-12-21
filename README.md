@@ -17,7 +17,7 @@ A command-line quiz game inspired by Kaun Banega Crorepati, made to practise Pyt
    - `switch` swaps the question for another of the same level
 6. Type `prizes` to see the prize ladder, or `help` to see everything you can type.
 7. Type `q` to stop and keep everything you have won so far.
-8. Each answer comes with a short fact, and you can play again to beat your best prize.
+8. Each answer comes with a short fact, and you can play again to beat your best prize, which is saved in `best.txt`.
 
 ## ▶️ How to run
 
@@ -27,6 +27,12 @@ You need Python 3.10 or newer. There is nothing to install.
 git clone https://github.com/siddharth0444/millionaire-game-python.git
 cd millionaire-game-python
 python main.py
+```
+
+To go through all 33 questions without prizes, and carry on after a wrong answer:
+
+```bash
+python main.py practice
 ```
 
 ## ➕ Add your own questions
