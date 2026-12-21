@@ -75,6 +75,20 @@ QUESTIONS = [
         "fact": "A blue whale can grow to about 30 metres long.",
     },
     {
+        "level": 4,
+        "question": "What is the tallest animal?",
+        "options": ["Giraffe", "Elephant", "Camel", "Ostrich"],
+        "answer": "Giraffe",
+        "fact": "A giraffe has seven neck bones, the same number as a human.",
+    },
+    {
+        "level": 4,
+        "question": "How many legs does a spider have?",
+        "options": ["6", "8", "10", "12"],
+        "answer": "8",
+        "fact": "Spiders are arachnids. Insects have six legs.",
+    },
+    {
         "level": 5,
         "question": "Who wrote 'Romeo and Juliet'?",
         "options": ["William Shakespeare", "Jane Austen", "Charles Dickens", "Homer"],
