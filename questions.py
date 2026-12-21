@@ -201,6 +201,20 @@ QUESTIONS = [
         "fact": "It covers about a third of the Earth's surface.",
     },
     {
+        "level": 10,
+        "question": "Which is the longest mountain range on land?",
+        "options": ["Himalayas", "Rocky Mountains", "Alps", "Andes"],
+        "answer": "Andes",
+        "fact": "It runs for about 7,000 km along the west of South America.",
+    },
+    {
+        "level": 10,
+        "question": "Which is the deepest ocean trench?",
+        "options": ["Mariana Trench", "Java Trench", "Tonga Trench", "Puerto Rico Trench"],
+        "answer": "Mariana Trench",
+        "fact": "Its deepest point is almost 11 km below the surface.",
+    },
+    {
         "level": 11,
         "question": "What is the smallest country in the world?",
         "options": ["San Marino", "Vatican City", "Monaco", "Liechtenstein"],
