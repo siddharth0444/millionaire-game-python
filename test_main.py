@@ -214,3 +214,11 @@ def test_questions_already_asked_are_avoided_while_there_are_others():
         assert not names & asked
         asked |= names
     assert len(main.pick_questions(asked)) == len(PRIZES)
+
+
+def test_the_lifelines_left_are_shown_with_each_question(type_in, capsys):
+    type_in("50", *correct_letters()[:1], "q")
+    main.play(GAME)
+    out = capsys.readouterr().out
+    assert out.count("Lifelines left: 50:50, audience poll\n") == 1
+    assert out.count("Lifelines left: audience poll\n") == 1

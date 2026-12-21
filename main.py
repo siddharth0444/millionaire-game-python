@@ -51,10 +51,12 @@ def show_options(options, left=None):
             print(f"{letter}. {option}")
 
 
-def show_question(number, total, question, prize, safe):
+def show_question(number, total, question, prize, safe, lifelines):
     print(f"\nQuestion {number} of {total}, for {format_money(prize)}")
     if safe:
         print(f"{format_money(safe)} is safe")
+    if lifelines:
+        print(f"Lifelines left: {', '.join(name for key, name in LIFELINES.items() if key in lifelines)}")
     print(question["question"])
     show_options(question["options"])
 
@@ -131,7 +133,7 @@ def play(questions):
     safe = 0
     lifelines = set(LIFELINES)
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
-        show_question(number, len(questions), question, prize, safe)
+        show_question(number, len(questions), question, prize, safe, lifelines)
         choice = ask(question, prize, lifelines)
         if choice == "quit":
             return winnings
