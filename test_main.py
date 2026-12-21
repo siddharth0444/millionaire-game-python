@@ -4,8 +4,13 @@ import main
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 
-def test_every_question_has_a_prize():
-    assert len(QUESTIONS) == len(PRIZES)
+def test_every_prize_has_a_question_and_every_question_a_prize():
+    assert {question["level"] for question in QUESTIONS} == set(range(1, len(PRIZES) + 1))
+
+
+def test_questions_are_listed_by_level():
+    levels = [question["level"] for question in QUESTIONS]
+    assert levels == sorted(levels)
 
 
 def test_every_question_has_four_options_including_the_answer():
