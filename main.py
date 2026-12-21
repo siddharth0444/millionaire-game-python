@@ -1,6 +1,9 @@
 import random
+from pathlib import Path
 
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
+
+BEST_FILE = Path(__file__).with_name("best.txt")
 
 PROMPT = "Your answer (a, b, c or d, or help): "
 
@@ -185,8 +188,13 @@ def play(questions):
     return winnings
 
 
+def load_best():
+    """Return the best prize from earlier games, or None if there isn't one."""
+    return int(BEST_FILE.read_text()) if BEST_FILE.exists() else None
+
+
 def main():
-    best = None
+    best = load_best()
     asked = set()
     while True:
         questions = pick_questions(asked)
@@ -195,7 +203,9 @@ def main():
         print(f"You leave with {format_money(winnings)}")
         if best is not None:
             print(f"Your best so far is {format_money(max(best, winnings))}")
-        best = max(best or 0, winnings)
+        if best is None or winnings > best:
+            best = winnings
+            BEST_FILE.write_text(str(best))
         if input("\nPress Enter to play again, or q to quit: ").strip().lower() == "q":
             break
 

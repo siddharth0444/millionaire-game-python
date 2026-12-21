@@ -26,6 +26,13 @@ def test_prizes_go_up():
     assert sorted(set(PRIZES)) == PRIZES
 
 
+@pytest.fixture(autouse=True)
+def best_file(monkeypatch, tmp_path):
+    """Keep the tests away from the player's own best prize."""
+    monkeypatch.setattr(main, "BEST_FILE", tmp_path / "best.txt")
+    return main.BEST_FILE
+
+
 @pytest.fixture
 def type_in(monkeypatch):
     """Type the given answers into the game, one per prompt."""
@@ -264,3 +271,20 @@ def test_help_explains_every_lifeline(type_in, capsys):
     lines = capsys.readouterr().out.splitlines()
     assert set(main.LIFELINES) <= {line.split()[0] for line in lines}
     assert "That is not one of the options." not in lines
+
+
+def test_the_best_prize_is_remembered_the_next_time(monkeypatch, type_in, best_file, capsys):
+    best_file.write_text("450000")
+    monkeypatch.setattr(main, "play", lambda questions: 0)
+    type_in("q")
+    main.main()
+    assert "Your best so far is ₹4,50,000" in capsys.readouterr().out
+    assert best_file.read_text() == "450000"
+
+
+def test_a_better_prize_replaces_the_best(monkeypatch, type_in, best_file):
+    best_file.write_text("450000")
+    monkeypatch.setattr(main, "play", lambda questions: 500_000)
+    type_in("q")
+    main.main()
+    assert best_file.read_text() == "500000"
