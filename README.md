@@ -6,12 +6,16 @@ A command-line quiz game inspired by Kaun Banega Crorepati, made to practise Pyt
 
 ## 📋 How the game works
 
-1. There are 11 questions with four options each, worth from ₹1,00,000 to ₹60,00,000.
+1. A game has 11 questions with four options each, picked from a pool of 33 and worth from ₹1,00,000 to ₹60,00,000.
 2. Answer with `a`, `b`, `c` or `d` (or `1` to `4`). The options are in a new order every game, and typos are asked again.
 3. A wrong answer ends the game, and you leave with your last safe prize.
 4. ₹4,50,000 and ₹30,00,000 are safe: once you win them, you can't drop below them.
-5. You have two lifelines, each usable once per game: `50` removes two wrong options, and `poll` asks an audience of 100, who are usually right.
-6. Type `prizes` to see the prize ladder.
+5. You have four lifelines, each usable once per game:
+   - `50` removes two wrong options
+   - `poll` asks an audience of 100, who are usually right
+   - `phone` asks a friend, who tells you whether they are sure or guessing
+   - `switch` swaps the question for another of the same level
+6. Type `prizes` to see the prize ladder, or `help` to see everything you can type.
 7. Type `q` to stop and keep everything you have won so far.
 8. Each answer comes with a short fact, and you can play again to beat your best prize.
 
