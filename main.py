@@ -190,7 +190,10 @@ def play(questions):
 
 def load_best():
     """Return the best prize from earlier games, or None if there isn't one."""
-    return int(BEST_FILE.read_text()) if BEST_FILE.exists() else None
+    try:
+        return int(BEST_FILE.read_text())
+    except (OSError, ValueError):  # no file yet, or not a number in it
+        return None
 
 
 def main():

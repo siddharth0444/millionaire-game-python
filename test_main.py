@@ -288,3 +288,9 @@ def test_a_better_prize_replaces_the_best(monkeypatch, type_in, best_file):
     type_in("q")
     main.main()
     assert best_file.read_text() == "500000"
+
+
+@pytest.mark.parametrize("text", ["", "lots", "4.5"])
+def test_a_damaged_best_file_is_ignored(best_file, text):
+    best_file.write_text(text)
+    assert main.load_best() is None
