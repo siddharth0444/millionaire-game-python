@@ -117,6 +117,20 @@ QUESTIONS = [
         "fact": "64 is also a cube: 4 x 4 x 4.",
     },
     {
+        "level": 6,
+        "question": "What is 15% of 200?",
+        "options": ["15", "20", "30", "35"],
+        "answer": "30",
+        "fact": "15% of 200 is the same as 200% of 15.",
+    },
+    {
+        "level": 6,
+        "question": "How many sides does a hexagon have?",
+        "options": ["5", "6", "7", "8"],
+        "answer": "6",
+        "fact": "The cells of a honeycomb are hexagons.",
+    },
+    {
         "level": 7,
         "question": "Which country is known as the Land of the Rising Sun?",
         "options": ["India", "South Korea", "Japan", "China"],
