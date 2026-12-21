@@ -4,11 +4,11 @@ from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 PROMPT = (
     "Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, phone to ask a friend, "
-    "prizes, q to quit): "
+    "switch for another question, prizes, q to quit): "
 )
 
 # What the player types for each lifeline, and its name
-LIFELINES = {"50": "50:50", "poll": "audience poll", "phone": "phone a friend"}
+LIFELINES = {"50": "50:50", "poll": "audience poll", "phone": "phone a friend", "switch": "switch the question"}
 
 
 def format_money(amount):
@@ -112,6 +112,7 @@ def read_choice():
 def ask(question, prize, lifelines):
     """Return the question and the position of the option the player settles on, or "quit".
 
+    The question is a different one if the player switched it.
     Lifelines are removed from the given set as they are used.
     """
     options = question["options"]
@@ -130,6 +131,13 @@ def ask(question, prize, lifelines):
             if choice == "50":
                 left = fifty_fifty(question)
                 show_options(options, left)
+            elif choice == "switch":
+                print(f"The answer was {question['answer']}. Here is another question:")
+                question = shuffle_options(pick_question(question["level"], {question["question"]}))
+                options = question["options"]
+                left = set(options)
+                print(question["question"])
+                show_options(options)
             elif choice == "phone":
                 suggestion, sure = phone_a_friend(question, left)
                 opening = "I am sure it is" if sure else "I am only guessing, but maybe"

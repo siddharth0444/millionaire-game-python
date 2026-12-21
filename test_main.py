@@ -220,8 +220,8 @@ def test_the_lifelines_left_are_shown_with_each_question(type_in, capsys):
     type_in("50", *correct_letters()[:1], "q")
     main.play(GAME)
     out = capsys.readouterr().out
-    assert out.count("Lifelines left: 50:50, audience poll, phone a friend\n") == 1
-    assert out.count("Lifelines left: audience poll, phone a friend\n") == 1
+    assert out.count("Lifelines left: 50:50, audience poll, phone a friend, switch the question\n") == 1
+    assert out.count("Lifelines left: audience poll, phone a friend, switch the question\n") == 1
 
 
 def test_a_sure_friend_is_right_and_an_unsure_one_picks_an_option_still_left():
@@ -239,3 +239,20 @@ def test_a_friend_can_be_phoned_only_once(type_in, capsys):
     out = capsys.readouterr().out
     assert out.count("Your friend says") == 1
     assert out.count("already used your phone a friend") == 1
+
+
+def test_switching_asks_another_question_from_the_same_level(type_in, monkeypatch):
+    monkeypatch.setattr(main, "shuffle_options", lambda question: question)
+    type_in("switch", "a")
+    question, choice = main.ask(GAME[0], PRIZES[0], {"switch"})
+    assert question["level"] == GAME[0]["level"]
+    assert question["question"] != GAME[0]["question"]
+    assert choice == 0
+
+
+def test_the_answer_to_a_switched_question_counts(type_in, monkeypatch):
+    other = [question for question in QUESTIONS if question["level"] == 1][1]
+    monkeypatch.setattr(main, "pick_question", lambda level, asked: other)
+    monkeypatch.setattr(main, "shuffle_options", lambda question: question)
+    type_in("switch", "abcd"[other["options"].index(other["answer"])], "q")
+    assert main.play(GAME) == PRIZES[0]
