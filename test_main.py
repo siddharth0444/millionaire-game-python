@@ -197,3 +197,11 @@ def test_the_fact_is_shown_after_right_and_wrong_answers(type_in, capsys):
     out = capsys.readouterr().out
     assert GAME[0]["fact"] in out
     assert GAME[1]["fact"] in out
+
+
+def test_a_game_has_one_question_from_each_level():
+    assert [question["level"] for question in main.pick_questions()] == list(range(1, len(PRIZES) + 1))
+
+
+def test_no_question_is_listed_twice():
+    assert len({question["question"] for question in QUESTIONS}) == len(QUESTIONS)

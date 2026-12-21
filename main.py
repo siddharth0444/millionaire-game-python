@@ -23,6 +23,12 @@ def show_prizes(current):
         print(f"{marker} {format_money(prize)}{'  (safe)' if prize in SAFE_PRIZES else ''}")
 
 
+def pick_questions():
+    """Return one question for each prize, chosen at random from its level."""
+    levels = range(1, len(PRIZES) + 1)
+    return [random.choice([question for question in QUESTIONS if question["level"] == level]) for level in levels]
+
+
 def shuffle_options(question):
     """Return a copy of the question with its options in a new order."""
     options = question["options"]
@@ -138,7 +144,7 @@ def play(questions):
 def main():
     best = None
     while True:
-        winnings = play([shuffle_options(question) for question in QUESTIONS])
+        winnings = play([shuffle_options(question) for question in pick_questions()])
         print(f"You leave with {format_money(winnings)}")
         if best is not None:
             print(f"Your best so far is {format_money(max(best, winnings))}")
