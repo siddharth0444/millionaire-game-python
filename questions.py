@@ -180,6 +180,20 @@ QUESTIONS = [
         "fact": "A cheetah can run at about 100 km/h in a short sprint.",
     },
     {
+        "level": 9,
+        "question": "Which bird is the fastest in a dive?",
+        "options": ["Golden Eagle", "Swift", "Peregrine Falcon", "Albatross"],
+        "answer": "Peregrine Falcon",
+        "fact": "It can pass 300 km/h in a dive.",
+    },
+    {
+        "level": 9,
+        "question": "Which is the only mammal that can truly fly?",
+        "options": ["Flying Squirrel", "Bat", "Sugar Glider", "Colugo"],
+        "answer": "Bat",
+        "fact": "The others glide. Bats flap their wings.",
+    },
+    {
         "level": 10,
         "question": "Which ocean is the largest?",
         "options": ["Indian Ocean", "Pacific Ocean", "Atlantic Ocean", "Arctic Ocean"],
