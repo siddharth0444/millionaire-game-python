@@ -221,6 +221,20 @@ QUESTIONS = [
         "answer": "Vatican City",
         "fact": "It covers about half a square kilometre, inside Rome.",
     },
+    {
+        "level": 11,
+        "question": "What is the chemical symbol for tungsten?",
+        "options": ["Tu", "W", "Tg", "Tn"],
+        "answer": "W",
+        "fact": "It comes from wolfram, another name for the metal.",
+    },
+    {
+        "level": 11,
+        "question": "In which year was Python first released?",
+        "options": ["1985", "1991", "1995", "2000"],
+        "answer": "1991",
+        "fact": "It is named after Monty Python, not the snake.",
+    },
 ]
 
 PRIZES = [
