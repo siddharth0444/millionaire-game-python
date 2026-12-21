@@ -2,6 +2,8 @@ import random
 
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
+PROMPT = "Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, prizes, q to quit): "
+
 
 def format_money(amount):
     """Write an amount the Indian way, so 100000 becomes ₹1,00,000."""
@@ -66,7 +68,7 @@ def read_choice():
     Return "quit" to stop, "50" or "poll" to use a lifeline, or "prizes" to see the ladder.
     """
     while True:
-        choice = input("Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, prizes, q to quit): ").strip().lower()
+        choice = input(PROMPT).strip().lower()
         if choice in ("1", "2", "3", "4"):
             return int(choice) - 1
         if choice in ("a", "b", "c", "d"):

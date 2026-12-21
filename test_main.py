@@ -15,7 +15,7 @@ def test_every_question_has_four_options_including_the_answer():
 
 
 def test_prizes_go_up():
-    assert PRIZES == sorted(set(PRIZES))
+    assert sorted(set(PRIZES)) == PRIZES
 
 
 @pytest.fixture
