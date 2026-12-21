@@ -294,3 +294,10 @@ def test_a_better_prize_replaces_the_best(monkeypatch, type_in, best_file):
 def test_a_damaged_best_file_is_ignored(best_file, text):
     best_file.write_text(text)
     assert main.load_best() is None
+
+
+def test_a_returning_player_sees_their_best_prize_first(type_in, best_file, capsys):
+    best_file.write_text("450000")
+    type_in("q", "q")
+    main.main()
+    assert capsys.readouterr().out.startswith("Welcome back! Your best prize is ₹4,50,000")

@@ -198,6 +198,8 @@ def load_best():
 
 def main():
     best = load_best()
+    if best:
+        print(f"Welcome back! Your best prize is {format_money(best)}")
     asked = set()
     while True:
         questions = pick_questions(asked)
