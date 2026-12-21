@@ -12,6 +12,20 @@ QUESTIONS = [
         "fact": "His first film, Deewana, came out in 1992.",
     },
     {
+        "level": 1,
+        "question": "How many days are there in a week?",
+        "options": ["5", "6", "7", "8"],
+        "answer": "7",
+        "fact": "Saturday, Sunday and Monday are named after Saturn, the Sun and the Moon.",
+    },
+    {
+        "level": 1,
+        "question": "Which animal is known as man's best friend?",
+        "options": ["Cat", "Dog", "Horse", "Parrot"],
+        "answer": "Dog",
+        "fact": "Dogs are descended from wolves.",
+    },
+    {
         "level": 2,
         "question": "What is the capital of France?",
         "options": ["Berlin", "Paris", "Rome", "London"],
