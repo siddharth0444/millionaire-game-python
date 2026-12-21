@@ -1,4 +1,5 @@
 import random
+import sys
 from pathlib import Path
 
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
@@ -236,6 +237,12 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:] == ["practice"]:
+            right = practise([shuffle_options(question) for question in QUESTIONS])
+            print(f"\nYou got {right} of {len(QUESTIONS)} questions right")
+        elif sys.argv[1:]:
+            sys.exit("Usage: python main.py [practice]")
+        else:
+            main()
     except (KeyboardInterrupt, EOFError):
         print("\nGame ended. Thanks for playing!")
