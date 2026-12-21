@@ -3,6 +3,9 @@ import pytest
 import main
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
+# The first question of every level, so the tests know what will be asked
+GAME = [next(q for q in QUESTIONS if q["level"] == level) for level in range(1, len(PRIZES) + 1)]
+
 
 def test_every_prize_has_a_question_and_every_question_a_prize():
     assert {question["level"] for question in QUESTIONS} == set(range(1, len(PRIZES) + 1))
@@ -55,17 +58,17 @@ def test_format_money(amount, expected):
 
 def correct_letters():
     """The right answer to every question, as the letter a player would type."""
-    return ["abcd"[q["options"].index(q["answer"])] for q in QUESTIONS]
+    return ["abcd"[q["options"].index(q["answer"])] for q in GAME]
 
 
 def test_answering_everything_wins_the_top_prize(type_in):
     type_in(*correct_letters())
-    assert main.play() == PRIZES[-1]
+    assert main.play(GAME) == PRIZES[-1]
 
 
 def test_a_wrong_first_answer_wins_nothing(type_in):
     type_in("a")
-    assert main.play() == 0
+    assert main.play(GAME) == 0
 
 
 def test_safe_prizes_are_on_the_ladder():
@@ -79,13 +82,13 @@ def wrong_letter(question):
 
 @pytest.mark.parametrize("number_right, expected", [(3, 0), (4, 450_000), (7, 450_000), (8, 3_000_000)])
 def test_a_wrong_answer_drops_to_the_last_safe_prize(type_in, number_right, expected):
-    type_in(*correct_letters()[:number_right], wrong_letter(QUESTIONS[number_right]))
-    assert main.play() == expected
+    type_in(*correct_letters()[:number_right], wrong_letter(GAME[number_right]))
+    assert main.play(GAME) == expected
 
 
 def test_quitting_keeps_the_money_won_so_far(type_in):
     type_in(*correct_letters()[:2], "q")
-    assert main.play() == PRIZES[1]
+    assert main.play(GAME) == PRIZES[1]
 
 
 def test_fifty_fifty_leaves_the_answer_and_one_wrong_option():
@@ -98,7 +101,7 @@ def test_fifty_fifty_leaves_the_answer_and_one_wrong_option():
 
 def test_fifty_fifty_works_only_once(type_in, capsys):
     type_in("50", "50", "q")
-    main.play()
+    main.play(GAME)
     assert capsys.readouterr().out.count("already used") == 1
 
 
@@ -106,7 +109,7 @@ def test_options_removed_by_the_fifty_fifty_cannot_be_picked(type_in, capsys):
     # All four letters are typed; the two removed ones are refused and the game goes on
     type_in("50", "a", "b", "c", "d", "q")
     main.random.seed(0)
-    main.play()
+    main.play(GAME)
     assert "removed that option" in capsys.readouterr().out
 
 
@@ -118,7 +121,7 @@ def test_main_says_how_much_the_player_leaves_with(type_in, capsys):
 
 def test_play_asks_only_the_questions_it_is_given(type_in, capsys):
     type_in(*correct_letters()[:2])
-    assert main.play(QUESTIONS[:2]) == PRIZES[1]
+    assert main.play(GAME[:2]) == PRIZES[1]
     assert "Question 2 of 2" in capsys.readouterr().out
 
 
@@ -147,7 +150,7 @@ def test_the_best_prize_is_kept_between_games(monkeypatch, type_in, capsys):
 
 def test_the_safe_amount_is_shown_once_there_is_one(type_in, capsys):
     type_in(*correct_letters()[:5], "q")
-    main.play()
+    main.play(GAME)
     # Won with question 4, so shown for questions 5 and 6
     assert capsys.readouterr().out.count("₹4,50,000 is safe") == 2
 
@@ -169,7 +172,7 @@ def test_the_audience_usually_favours_the_answer():
 
 def test_the_audience_poll_works_only_once(type_in, capsys):
     type_in("poll", "poll", "50", "q")
-    main.play()
+    main.play(GAME)
     out = capsys.readouterr().out
     assert out.count("already used your audience poll") == 1
     assert "already used your 50:50" not in out
@@ -177,7 +180,7 @@ def test_the_audience_poll_works_only_once(type_in, capsys):
 
 def test_the_prize_ladder_marks_the_current_and_safe_prizes(type_in, capsys):
     type_in("prizes", "q")
-    main.play()
+    main.play(GAME)
     lines = capsys.readouterr().out.splitlines()
     assert "> ₹1,00,000" in lines
     assert "  ₹4,50,000  (safe)" in lines
@@ -189,8 +192,8 @@ def test_every_question_has_a_fact():
 
 
 def test_the_fact_is_shown_after_right_and_wrong_answers(type_in, capsys):
-    type_in(correct_letters()[0], wrong_letter(QUESTIONS[1]))
-    main.play()
+    type_in(correct_letters()[0], wrong_letter(GAME[1]))
+    main.play(GAME)
     out = capsys.readouterr().out
-    assert QUESTIONS[0]["fact"] in out
-    assert QUESTIONS[1]["fact"] in out
+    assert GAME[0]["fact"] in out
+    assert GAME[1]["fact"] in out

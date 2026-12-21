@@ -110,7 +110,7 @@ def ask(question, prize, lifelines):
             return choice
 
 
-def play(questions=QUESTIONS):
+def play(questions):
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
     safe = 0
