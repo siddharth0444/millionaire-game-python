@@ -301,3 +301,14 @@ def test_a_returning_player_sees_their_best_prize_first(type_in, best_file, caps
     type_in("q", "q")
     main.main()
     assert capsys.readouterr().out.startswith("Welcome back! Your best prize is ₹4,50,000")
+
+
+def test_practice_goes_on_after_a_wrong_answer(type_in):
+    type_in(wrong_letter(GAME[0]), *correct_letters()[1:])
+    assert main.practise(GAME) == len(GAME) - 1
+
+
+def test_practice_has_no_lifelines_and_can_be_stopped(type_in, capsys):
+    type_in(correct_letters()[0], "50", "q")
+    assert main.practise(GAME) == 1
+    assert "no lifelines" in capsys.readouterr().out
