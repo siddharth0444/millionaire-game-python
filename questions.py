@@ -138,6 +138,20 @@ QUESTIONS = [
         "fact": "Its own name, Nihon, means 'origin of the sun'.",
     },
     {
+        "level": 7,
+        "question": "Which country gave the Statue of Liberty to the United States?",
+        "options": ["France", "Italy", "Spain", "Greece"],
+        "answer": "France",
+        "fact": "It was dedicated in New York in 1886.",
+    },
+    {
+        "level": 7,
+        "question": "In which country is Machu Picchu?",
+        "options": ["Mexico", "Chile", "Bolivia", "Peru"],
+        "answer": "Peru",
+        "fact": "The Incas built it in the 15th century.",
+    },
+    {
         "level": 8,
         "question": "Who painted the Mona Lisa?",
         "options": ["Claude Monet", "Pablo Picasso", "Leonardo da Vinci", "Vincent van Gogh"],
