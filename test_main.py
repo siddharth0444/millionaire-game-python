@@ -220,5 +220,22 @@ def test_the_lifelines_left_are_shown_with_each_question(type_in, capsys):
     type_in("50", *correct_letters()[:1], "q")
     main.play(GAME)
     out = capsys.readouterr().out
-    assert out.count("Lifelines left: 50:50, audience poll\n") == 1
-    assert out.count("Lifelines left: audience poll\n") == 1
+    assert out.count("Lifelines left: 50:50, audience poll, phone a friend\n") == 1
+    assert out.count("Lifelines left: audience poll, phone a friend\n") == 1
+
+
+def test_a_sure_friend_is_right_and_an_unsure_one_picks_an_option_still_left():
+    question = GAME[0]
+    left = main.fifty_fifty(question)
+    calls = [main.phone_a_friend(question, left) for _ in range(200)]
+    assert {sure for _, sure in calls} == {True, False}
+    assert all(suggestion == question["answer"] for suggestion, sure in calls if sure)
+    assert {suggestion for suggestion, sure in calls if not sure} == left
+
+
+def test_a_friend_can_be_phoned_only_once(type_in, capsys):
+    type_in("phone", "phone", "q")
+    main.play(GAME)
+    out = capsys.readouterr().out
+    assert out.count("Your friend says") == 1
+    assert out.count("already used your phone a friend") == 1

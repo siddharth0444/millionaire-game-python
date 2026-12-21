@@ -2,10 +2,13 @@ import random
 
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
-PROMPT = "Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, prizes, q to quit): "
+PROMPT = (
+    "Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, phone to ask a friend, "
+    "prizes, q to quit): "
+)
 
 # What the player types for each lifeline, and its name
-LIFELINES = {"50": "50:50", "poll": "audience poll"}
+LIFELINES = {"50": "50:50", "poll": "audience poll", "phone": "phone a friend"}
 
 
 def format_money(amount):
@@ -79,10 +82,19 @@ def audience_poll(question, left):
     return {option: votes.count(option) for option in options}
 
 
+def phone_a_friend(question, left):
+    """Return the option a friend suggests, and whether they are sure of it.
+
+    A sure friend is always right. An unsure one is guessing.
+    """
+    sure = random.random() < 0.6
+    return (question["answer"] if sure else random.choice(sorted(left))), sure
+
+
 def read_choice():
     """Ask until the player picks an option, and return its position from 0 to 3.
 
-    Return "quit" to stop, "50" or "poll" to use a lifeline, or "prizes" to see the ladder.
+    Return "quit" to stop, a key of LIFELINES to use a lifeline, or "prizes" to see the ladder.
     """
     while True:
         choice = input(PROMPT).strip().lower()
@@ -118,6 +130,10 @@ def ask(question, prize, lifelines):
             if choice == "50":
                 left = fifty_fifty(question)
                 show_options(options, left)
+            elif choice == "phone":
+                suggestion, sure = phone_a_friend(question, left)
+                opening = "I am sure it is" if sure else "I am only guessing, but maybe"
+                print(f"Your friend says: {opening} {suggestion}.")
             else:
                 for option, votes in audience_poll(question, left).items():
                     print(f"{votes:3}%  {option}")
