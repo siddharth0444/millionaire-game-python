@@ -205,3 +205,12 @@ def test_a_game_has_one_question_from_each_level():
 
 def test_no_question_is_listed_twice():
     assert len({question["question"] for question in QUESTIONS}) == len(QUESTIONS)
+
+
+def test_questions_already_asked_are_avoided_while_there_are_others():
+    asked = set()
+    for _ in range(3):  # every level has at least three questions
+        names = {question["question"] for question in main.pick_questions(asked)}
+        assert not names & asked
+        asked |= names
+    assert len(main.pick_questions(asked)) == len(PRIZES)
