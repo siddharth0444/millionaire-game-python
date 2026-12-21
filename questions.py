@@ -159,6 +159,20 @@ QUESTIONS = [
         "fact": "The painting hangs in the Louvre, in Paris.",
     },
     {
+        "level": 8,
+        "question": "Who painted the ceiling of the Sistine Chapel?",
+        "options": ["Raphael", "Michelangelo", "Caravaggio", "Donatello"],
+        "answer": "Michelangelo",
+        "fact": "He painted it between 1508 and 1512.",
+    },
+    {
+        "level": 8,
+        "question": "Who painted The Starry Night?",
+        "options": ["Vincent van Gogh", "Edvard Munch", "Paul Cezanne", "Salvador Dali"],
+        "answer": "Vincent van Gogh",
+        "fact": "He painted it in 1889.",
+    },
+    {
         "level": 9,
         "question": "What is the fastest land animal?",
         "options": ["Horse", "Lion", "Cheetah", "Elephant"],
