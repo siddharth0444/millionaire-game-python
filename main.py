@@ -4,6 +4,9 @@ from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 PROMPT = "Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, prizes, q to quit): "
 
+# What the player types for each lifeline, and its name
+LIFELINES = {"50": "50:50", "poll": "audience poll"}
+
 
 def format_money(amount):
     """Write an amount the Indian way, so 100000 becomes ₹1,00,000."""
@@ -87,7 +90,7 @@ def read_choice():
             return "abcd".index(choice)
         if choice == "q":
             return "quit"
-        if choice in ("50", "poll", "prizes"):
+        if choice in LIFELINES or choice == "prizes":
             return choice
         print("That is not one of the options.")
 
@@ -105,9 +108,9 @@ def ask(question, prize, lifelines):
             return choice
         if choice == "prizes":
             show_prizes(prize)
-        elif choice in ("50", "poll"):
+        elif choice in LIFELINES:
             if choice not in lifelines:
-                print(f"You have already used your {'50:50' if choice == '50' else 'audience poll'}.")
+                print(f"You have already used your {LIFELINES[choice]}.")
                 continue
             lifelines.remove(choice)
             if choice == "50":
@@ -126,7 +129,7 @@ def play(questions):
     """Play one game and return the prize money the player leaves with."""
     winnings = 0
     safe = 0
-    lifelines = {"50", "poll"}
+    lifelines = set(LIFELINES)
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
         show_question(number, len(questions), question, prize, safe)
         choice = ask(question, prize, lifelines)
