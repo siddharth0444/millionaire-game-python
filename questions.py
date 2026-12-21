@@ -54,6 +54,20 @@ QUESTIONS = [
         "fact": "Iron oxide, or rust, in the soil makes it look red.",
     },
     {
+        "level": 3,
+        "question": "Which planet is closest to the Sun?",
+        "options": ["Venus", "Mercury", "Mars", "Earth"],
+        "answer": "Mercury",
+        "fact": "A year on Mercury lasts only 88 Earth days.",
+    },
+    {
+        "level": 3,
+        "question": "Which is the largest planet in the solar system?",
+        "options": ["Saturn", "Neptune", "Earth", "Jupiter"],
+        "answer": "Jupiter",
+        "fact": "More than 1,000 Earths would fit inside it.",
+    },
+    {
         "level": 4,
         "question": "What is the largest mammal?",
         "options": ["Shark", "Blue Whale", "Elephant", "Giraffe"],
