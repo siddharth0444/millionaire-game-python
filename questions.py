@@ -33,6 +33,20 @@ QUESTIONS = [
         "fact": "Paris is also called the City of Light.",
     },
     {
+        "level": 2,
+        "question": "What is the capital of India?",
+        "options": ["Mumbai", "Kolkata", "New Delhi", "Chennai"],
+        "answer": "New Delhi",
+        "fact": "Before 1911, the capital of British India was Kolkata.",
+    },
+    {
+        "level": 2,
+        "question": "What is the capital of Japan?",
+        "options": ["Tokyo", "Kyoto", "Osaka", "Seoul"],
+        "answer": "Tokyo",
+        "fact": "Tokyo was called Edo until 1868.",
+    },
+    {
         "level": 3,
         "question": "Which planet is known as the Red Planet?",
         "options": ["Earth", "Venus", "Mars", "Jupiter"],
