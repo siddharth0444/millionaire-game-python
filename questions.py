@@ -96,6 +96,20 @@ QUESTIONS = [
         "fact": "The play is set in Verona, in Italy.",
     },
     {
+        "level": 5,
+        "question": "Who wrote India's national anthem?",
+        "options": ["Bankim Chandra Chatterjee", "Sarojini Naidu", "Rabindranath Tagore", "Premchand"],
+        "answer": "Rabindranath Tagore",
+        "fact": "He won the Nobel Prize in Literature in 1913.",
+    },
+    {
+        "level": 5,
+        "question": "Who wrote the Harry Potter books?",
+        "options": ["J. K. Rowling", "Roald Dahl", "Enid Blyton", "J. R. R. Tolkien"],
+        "answer": "J. K. Rowling",
+        "fact": "The first book came out in 1997.",
+    },
+    {
         "level": 6,
         "question": "What is the square root of 64?",
         "options": ["8", "10", "6", "12"],
