@@ -110,7 +110,7 @@ def read_choice():
 
 
 def ask(question, prize, lifelines):
-    """Return the position of the option the player settles on, or "quit".
+    """Return the question and the position of the option the player settles on, or "quit".
 
     Lifelines are removed from the given set as they are used.
     """
@@ -119,7 +119,7 @@ def ask(question, prize, lifelines):
     while True:
         choice = read_choice()
         if choice == "quit":
-            return choice
+            return question, choice
         if choice == "prizes":
             show_prizes(prize)
         elif choice in LIFELINES:
@@ -140,7 +140,7 @@ def ask(question, prize, lifelines):
         elif options[choice] not in left:
             print("The 50:50 removed that option.")
         else:
-            return choice
+            return question, choice
 
 
 def play(questions):
@@ -150,7 +150,7 @@ def play(questions):
     lifelines = set(LIFELINES)
     for number, (question, prize) in enumerate(zip(questions, PRIZES), start=1):
         show_question(number, len(questions), question, prize, safe, lifelines)
-        choice = ask(question, prize, lifelines)
+        question, choice = ask(question, prize, lifelines)
         if choice == "quit":
             return winnings
         if question["options"][choice] == question["answer"]:
