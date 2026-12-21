@@ -2,10 +2,16 @@ import random
 
 from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
-PROMPT = (
-    "Your answer (a, b, c or d, 50 for 50:50, poll to ask the audience, phone to ask a friend, "
-    "switch for another question, prizes, q to quit): "
-)
+PROMPT = "Your answer (a, b, c or d, or help): "
+
+HELP = """a, b, c, d  answer the question
+50          remove two wrong options
+poll        ask an audience of 100
+phone       ask a friend
+switch      get another question
+prizes      see the prize ladder
+q           stop, and keep what you have won
+You can use each lifeline (50, poll, phone and switch) once."""
 
 # What the player types for each lifeline, and its name
 LIFELINES = {"50": "50:50", "poll": "audience poll", "phone": "phone a friend", "switch": "switch the question"}
@@ -106,6 +112,9 @@ def read_choice():
             return "quit"
         if choice in LIFELINES or choice == "prizes":
             return choice
+        if choice == "help":
+            print(HELP)
+            continue
         print("That is not one of the options.")
 
 

@@ -256,3 +256,11 @@ def test_the_answer_to_a_switched_question_counts(type_in, monkeypatch):
     monkeypatch.setattr(main, "shuffle_options", lambda question: question)
     type_in("switch", "abcd"[other["options"].index(other["answer"])], "q")
     assert main.play(GAME) == PRIZES[0]
+
+
+def test_help_explains_every_lifeline(type_in, capsys):
+    type_in("help", "a")
+    assert main.read_choice() == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert set(main.LIFELINES) <= {line.split()[0] for line in lines}
+    assert "That is not one of the options." not in lines
