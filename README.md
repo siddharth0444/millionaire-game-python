@@ -37,7 +37,19 @@ python main.py practice
 
 ## ➕ Add your own questions
 
-Add the question, with a one-sentence `fact`, to `QUESTIONS` in `questions.py`, and a prize for it to `PRIZES`. The tests check that every question has four different options, a valid answer, a fact and a prize.
+Add the question to `QUESTIONS` in `questions.py`, next to the others of its level. Level 1 is the easiest and 11 the hardest:
+
+```python
+{
+    "level": 2,
+    "question": "What is the capital of Japan?",
+    "options": ["Tokyo", "Kyoto", "Osaka", "Seoul"],
+    "answer": "Tokyo",
+    "fact": "Tokyo was called Edo until 1868.",
+},
+```
+
+The tests check that every question has a level with a prize, four different options, a valid answer and a fact, and that none is listed twice.
 
 ## 🧪 Tests
 
