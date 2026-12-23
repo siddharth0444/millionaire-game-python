@@ -372,3 +372,16 @@ def test_the_poll_is_drawn_as_bars(capsys):
         "Rome    25%  " + "█" * 5,
         "Oslo     0%",
     ]
+
+
+def test_practice_ends_with_the_questions_to_look_at_again(type_in, capsys):
+    type_in(correct_letters()[0], wrong_letter(GAME[1]), "q")
+    main.practise(GAME)
+    review = capsys.readouterr().out.split("Questions to look at again:\n")[1]
+    assert review == f"- {GAME[1]['question']} {GAME[1]['answer']}\n"
+
+
+def test_practice_without_mistakes_has_nothing_to_look_at_again(type_in, capsys):
+    type_in(*correct_letters())
+    main.practise(GAME)
+    assert "look at again" not in capsys.readouterr().out

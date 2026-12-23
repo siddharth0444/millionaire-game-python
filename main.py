@@ -212,6 +212,7 @@ def practise(questions):
     """
     right = 0
     answered = 0
+    missed = []
     for number, question in enumerate(questions, start=1):
         print(f"\nQuestion {number} of {len(questions)}")
         print(question["question"])
@@ -229,7 +230,12 @@ def practise(questions):
             right += 1
             print(f"Correct Answer. {question['fact']}")
         else:
+            missed.append(question)
             print(f"Incorrect, the correct answer was {question['answer']}. {question['fact']}")
+    if missed:
+        print("\nQuestions to look at again:")
+        for question in missed:
+            print(f"- {question['question']} {question['answer']}")
     return right, answered
 
 
