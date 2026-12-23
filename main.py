@@ -190,8 +190,12 @@ def play(questions):
 
 
 def practise(questions):
-    """Ask every question without prizes or lifelines, and return how many were right."""
+    """Ask every question without prizes or lifelines.
+
+    Return how many were right, and how many were answered before the player stopped.
+    """
     right = 0
+    answered = 0
     for number, question in enumerate(questions, start=1):
         print(f"\nQuestion {number} of {len(questions)}")
         print(question["question"])
@@ -200,12 +204,13 @@ def practise(questions):
             print("There are no lifelines or prizes when practising.")
         if choice == "quit":
             break
+        answered += 1
         if question["options"][choice] == question["answer"]:
             right += 1
             print(f"Correct Answer. {question['fact']}")
         else:
             print(f"Incorrect, the correct answer was {question['answer']}. {question['fact']}")
-    return right
+    return right, answered
 
 
 def load_best():
@@ -246,8 +251,8 @@ def main():
 if __name__ == "__main__":
     try:
         if sys.argv[1:] == ["practice"]:
-            right = practise([shuffle_options(question) for question in QUESTIONS])
-            print(f"\nYou got {right} of {len(QUESTIONS)} questions right")
+            right, answered = practise([shuffle_options(question) for question in QUESTIONS])
+            print(f"\nYou got {right} of {answered} questions right")
         elif sys.argv[1:]:
             sys.exit("Usage: python main.py [practice]")
         else:
