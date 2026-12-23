@@ -242,6 +242,8 @@ def main():
         print(f"You leave with {format_money(winnings)}")
         if best is not None:
             print(f"Your best so far is {format_money(max(best, winnings))}")
+        if best is not None and winnings > best:
+            print("That is a new best!")
         if best is None or winnings > best:
             best = winnings
             save_best(best)

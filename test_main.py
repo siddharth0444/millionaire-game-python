@@ -327,3 +327,12 @@ def test_the_answer_is_shown_after_quitting(type_in, capsys):
     type_in("q")
     main.play(GAME)
     assert f"The answer was {GAME[0]['answer']}." in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("prize, is_new", [(500_000, True), (450_000, False), (0, False)])
+def test_only_a_better_prize_is_a_new_best(monkeypatch, type_in, best_file, capsys, prize, is_new):
+    best_file.write_text("450000")
+    monkeypatch.setattr(main, "play", lambda questions: prize)
+    type_in("q")
+    main.main()
+    assert ("That is a new best!" in capsys.readouterr().out) == is_new
