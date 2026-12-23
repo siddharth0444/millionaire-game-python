@@ -6,6 +6,9 @@ from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 
 BEST_FILE = Path(__file__).with_name("best.txt")
 
+USAGE = """Usage: python main.py             play for prizes
+       python main.py practice    go through every question, without prizes"""
+
 PROMPT = "Your answer (a, b, c or d, or help): "
 
 HELP = """a, b, c, d  answer the question
@@ -278,11 +281,13 @@ def main():
 
 if __name__ == "__main__":
     try:
-        if sys.argv[1:] == ["practice"]:
+        if sys.argv[1:] in (["-h"], ["--help"]):
+            print(USAGE)
+        elif sys.argv[1:] == ["practice"]:
             right, answered = practise([shuffle_options(question) for question in QUESTIONS])
             print(f"\nYou got {right} of {answered} questions right")
         elif sys.argv[1:]:
-            sys.exit("Usage: python main.py [practice]")
+            sys.exit(USAGE)
         else:
             main()
     except (KeyboardInterrupt, EOFError):

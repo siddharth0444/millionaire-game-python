@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import pytest
 
 import main
@@ -385,3 +388,21 @@ def test_practice_without_mistakes_has_nothing_to_look_at_again(type_in, capsys)
     type_in(*correct_letters())
     main.practise(GAME)
     assert "look at again" not in capsys.readouterr().out
+
+
+def run_game(*arguments):
+    """Start the game as a player would, with nothing to type."""
+    command = [sys.executable, main.__file__, *arguments]
+    return subprocess.run(command, capture_output=True, encoding="utf-8", stdin=subprocess.DEVNULL)
+
+
+def test_the_command_explains_itself():
+    result = run_game("--help")
+    assert result.returncode == 0
+    assert result.stdout.strip() == main.USAGE
+
+
+def test_an_unknown_argument_is_refused():
+    result = run_game("practise")
+    assert result.returncode == 1
+    assert result.stderr.strip() == main.USAGE
