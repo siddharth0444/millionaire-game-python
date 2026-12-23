@@ -14,10 +14,12 @@ poll        ask an audience of 100
 phone       ask a friend
 switch      get another question
 prizes      see the prize ladder
+again       see the question again
 q           stop, and keep what you have won
 You can use each lifeline (50, poll, phone and switch) once."""
 
 PRACTICE_HELP = """a, b, c, d  answer the question
+again       see the question again
 q           stop, and see how many you got right"""
 
 # What the player types for each lifeline, and its name
@@ -107,7 +109,8 @@ def phone_a_friend(question, left):
 def read_choice(help_text=HELP):
     """Ask until the player picks an option, and return its position from 0 to 3.
 
-    Return "quit" to stop, a key of LIFELINES to use a lifeline, or "prizes" to see the ladder.
+    Return "quit" to stop, a key of LIFELINES to use a lifeline, "prizes" to see the ladder,
+    or "again" to see the question again.
     """
     while True:
         choice = input(PROMPT).strip().lower()
@@ -117,7 +120,7 @@ def read_choice(help_text=HELP):
             return "abcd".index(choice)
         if choice == "q":
             return "quit"
-        if choice in LIFELINES or choice == "prizes":
+        if choice in LIFELINES or choice in ("prizes", "again"):
             return choice
         if choice == "help":
             print(help_text)
@@ -139,6 +142,9 @@ def ask(question, prize, lifelines):
             return question, choice
         if choice == "prizes":
             show_prizes(prize)
+        elif choice == "again":
+            print(question["question"])
+            show_options(options, left)
         elif choice in LIFELINES:
             if choice not in lifelines:
                 print(f"You have already used your {LIFELINES[choice]}.")
@@ -205,7 +211,11 @@ def practise(questions):
         print(question["question"])
         show_options(question["options"])
         while isinstance(choice := read_choice(PRACTICE_HELP), str) and choice != "quit":
-            print("There are no lifelines or prizes when practising.")
+            if choice == "again":
+                print(question["question"])
+                show_options(question["options"])
+            else:
+                print("There are no lifelines or prizes when practising.")
         if choice == "quit":
             break
         answered += 1

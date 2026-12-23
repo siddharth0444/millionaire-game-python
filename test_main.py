@@ -344,3 +344,22 @@ def test_help_in_a_practice_round_leaves_out_the_lifelines(type_in, capsys):
     out = capsys.readouterr().out
     assert main.PRACTICE_HELP in out
     assert "lifeline" not in out
+
+
+def test_the_question_can_be_shown_again(type_in, capsys):
+    type_in("again", "q")
+    main.play(GAME)
+    assert capsys.readouterr().out.count(GAME[0]["question"]) == 2
+
+
+def test_options_removed_by_the_fifty_fifty_stay_away_when_the_question_is_shown_again(type_in, capsys):
+    type_in("50", "again", "q")
+    main.play(GAME)
+    shown_again = capsys.readouterr().out.split(GAME[0]["question"])[2]
+    assert sum(option in shown_again for option in GAME[0]["options"]) == 2
+
+
+def test_the_question_can_be_shown_again_when_practising(type_in, capsys):
+    type_in("again", "q")
+    main.practise(GAME)
+    assert capsys.readouterr().out.count(GAME[0]["question"]) == 2
