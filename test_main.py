@@ -14,6 +14,11 @@ def test_every_prize_has_a_question_and_every_question_a_prize():
     assert {question["level"] for question in QUESTIONS} == set(range(1, len(PRIZES) + 1))
 
 
+def test_every_level_has_four_questions():
+    levels = [question["level"] for question in QUESTIONS]
+    assert {levels.count(level) for level in levels} == {4}
+
+
 def test_questions_are_listed_by_level():
     levels = [question["level"] for question in QUESTIONS]
     assert levels == sorted(levels)
@@ -219,7 +224,7 @@ def test_no_question_is_listed_twice():
 
 def test_questions_already_asked_are_avoided_while_there_are_others():
     asked = set()
-    for _ in range(3):  # every level has at least three questions
+    for _ in range(4):  # every level has four questions
         names = {question["question"] for question in main.pick_questions(asked)}
         assert not names & asked
         asked |= names

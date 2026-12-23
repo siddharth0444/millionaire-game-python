@@ -250,6 +250,13 @@ QUESTIONS = [
         "fact": "The others glide. Bats flap their wings.",
     },
     {
+        "level": 9,
+        "question": "Which is the largest species of shark?",
+        "options": ["Great White Shark", "Tiger Shark", "Whale Shark", "Hammerhead Shark"],
+        "answer": "Whale Shark",
+        "fact": "It feeds mostly on plankton.",
+    },
+    {
         "level": 10,
         "question": "Which ocean is the largest?",
         "options": ["Indian Ocean", "Pacific Ocean", "Atlantic Ocean", "Arctic Ocean"],
@@ -271,6 +278,13 @@ QUESTIONS = [
         "fact": "Its deepest point is almost 11 km below the surface.",
     },
     {
+        "level": 10,
+        "question": "Which is the largest hot desert in the world?",
+        "options": ["Gobi", "Sahara", "Kalahari", "Thar"],
+        "answer": "Sahara",
+        "fact": "Antarctica is a larger desert, but a cold one.",
+    },
+    {
         "level": 11,
         "question": "What is the smallest country in the world?",
         "options": ["San Marino", "Vatican City", "Monaco", "Liechtenstein"],
@@ -290,6 +304,13 @@ QUESTIONS = [
         "options": ["1985", "1991", "1995", "2000"],
         "answer": "1991",
         "fact": "It is named after Monty Python, not the snake.",
+    },
+    {
+        "level": 11,
+        "question": "What is the chemical symbol for potassium?",
+        "options": ["P", "Po", "Pt", "K"],
+        "answer": "K",
+        "fact": "It comes from kalium, the Latin name for the metal.",
     },
 ]
 
