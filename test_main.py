@@ -406,3 +406,16 @@ def test_an_unknown_argument_is_refused():
     result = run_game("practise")
     assert result.returncode == 1
     assert result.stderr.strip() == main.USAGE
+
+
+def test_one_level_can_be_practised():
+    assert main.practice_questions([]) == QUESTIONS
+    questions = main.practice_questions(["3"])
+    assert questions
+    assert {question["level"] for question in questions} == {3}
+
+
+@pytest.mark.parametrize("arguments", [["0"], ["12"], ["three"], ["1", "2"]])
+def test_levels_that_do_not_exist_are_refused(arguments):
+    with pytest.raises(ValueError, match="from 1 to 11"):
+        main.practice_questions(arguments)

@@ -7,7 +7,8 @@ from questions import PRIZES, QUESTIONS, SAFE_PRIZES
 BEST_FILE = Path(__file__).with_name("best.txt")
 
 USAGE = """Usage: python main.py             play for prizes
-       python main.py practice    go through every question, without prizes"""
+       python main.py practice    go through every question, without prizes
+       python main.py practice 3  go through the questions of level 3"""
 
 PROMPT = "Your answer (a, b, c or d, or help): "
 
@@ -242,6 +243,19 @@ def practise(questions):
     return right, answered
 
 
+def practice_questions(arguments):
+    """Return the questions to practise: every one, or those of the level given, such as ["3"].
+
+    Raise ValueError if there is no such level.
+    """
+    if not arguments:
+        return QUESTIONS
+    questions = [question for question in QUESTIONS if [str(question["level"])] == arguments]
+    if not questions:
+        raise ValueError(f"The level must be a number from 1 to {len(PRIZES)}")
+    return questions
+
+
 def load_best():
     """Return the best prize from earlier games, or None if there isn't one."""
     try:
@@ -283,12 +297,15 @@ if __name__ == "__main__":
     try:
         if sys.argv[1:] in (["-h"], ["--help"]):
             print(USAGE)
-        elif sys.argv[1:] == ["practice"]:
-            right, answered = practise([shuffle_options(question) for question in QUESTIONS])
+        elif sys.argv[1:2] == ["practice"]:
+            questions = practice_questions(sys.argv[2:])
+            right, answered = practise([shuffle_options(question) for question in questions])
             print(f"\nYou got {right} of {answered} questions right")
         elif sys.argv[1:]:
             sys.exit(USAGE)
         else:
             main()
+    except ValueError as error:
+        sys.exit(str(error))
     except (KeyboardInterrupt, EOFError):
         print("\nGame ended. Thanks for playing!")
