@@ -26,6 +26,13 @@ QUESTIONS = [
         "fact": "Dogs are descended from wolves.",
     },
     {
+        "level": 1,
+        "question": "How many letters are there in the English alphabet?",
+        "options": ["24", "25", "26", "27"],
+        "answer": "26",
+        "fact": "The word alphabet comes from alpha and beta, the first two Greek letters.",
+    },
+    {
         "level": 2,
         "question": "What is the capital of France?",
         "options": ["Berlin", "Paris", "Rome", "London"],
@@ -45,6 +52,13 @@ QUESTIONS = [
         "options": ["Tokyo", "Kyoto", "Osaka", "Seoul"],
         "answer": "Tokyo",
         "fact": "Tokyo was called Edo until 1868.",
+    },
+    {
+        "level": 2,
+        "question": "What is the capital of Australia?",
+        "options": ["Sydney", "Canberra", "Melbourne", "Perth"],
+        "answer": "Canberra",
+        "fact": "It was chosen as a compromise between Sydney and Melbourne.",
     },
     {
         "level": 3,
@@ -68,6 +82,13 @@ QUESTIONS = [
         "fact": "More than 1,000 Earths would fit inside it.",
     },
     {
+        "level": 3,
+        "question": "Which planet is famous for its bright rings?",
+        "options": ["Mars", "Venus", "Mercury", "Saturn"],
+        "answer": "Saturn",
+        "fact": "The rings are made mostly of ice.",
+    },
+    {
         "level": 4,
         "question": "What is the largest mammal?",
         "options": ["Shark", "Blue Whale", "Elephant", "Giraffe"],
@@ -87,6 +108,13 @@ QUESTIONS = [
         "options": ["6", "8", "10", "12"],
         "answer": "8",
         "fact": "Spiders are arachnids. Insects have six legs.",
+    },
+    {
+        "level": 4,
+        "question": "Which bird lays the largest eggs?",
+        "options": ["Ostrich", "Emu", "Golden Eagle", "Penguin"],
+        "answer": "Ostrich",
+        "fact": "It is also the fastest bird on land.",
     },
     {
         "level": 5,
