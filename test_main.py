@@ -336,3 +336,11 @@ def test_only_a_better_prize_is_a_new_best(monkeypatch, type_in, best_file, caps
     type_in("q")
     main.main()
     assert ("That is a new best!" in capsys.readouterr().out) == is_new
+
+
+def test_help_in_a_practice_round_leaves_out_the_lifelines(type_in, capsys):
+    type_in("help", "q")
+    main.practise(GAME)
+    out = capsys.readouterr().out
+    assert main.PRACTICE_HELP in out
+    assert "lifeline" not in out

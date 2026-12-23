@@ -17,6 +17,9 @@ prizes      see the prize ladder
 q           stop, and keep what you have won
 You can use each lifeline (50, poll, phone and switch) once."""
 
+PRACTICE_HELP = """a, b, c, d  answer the question
+q           stop, and see how many you got right"""
+
 # What the player types for each lifeline, and its name
 LIFELINES = {"50": "50:50", "poll": "audience poll", "phone": "phone a friend", "switch": "switch the question"}
 
@@ -101,7 +104,7 @@ def phone_a_friend(question, left):
     return (question["answer"] if sure else random.choice(sorted(left))), sure
 
 
-def read_choice():
+def read_choice(help_text=HELP):
     """Ask until the player picks an option, and return its position from 0 to 3.
 
     Return "quit" to stop, a key of LIFELINES to use a lifeline, or "prizes" to see the ladder.
@@ -117,7 +120,7 @@ def read_choice():
         if choice in LIFELINES or choice == "prizes":
             return choice
         if choice == "help":
-            print(HELP)
+            print(help_text)
             continue
         print("That is not one of the options.")
 
@@ -201,7 +204,7 @@ def practise(questions):
         print(f"\nQuestion {number} of {len(questions)}")
         print(question["question"])
         show_options(question["options"])
-        while isinstance(choice := read_choice(), str) and choice != "quit":
+        while isinstance(choice := read_choice(PRACTICE_HELP), str) and choice != "quit":
             print("There are no lifelines or prizes when practising.")
         if choice == "quit":
             break
