@@ -321,3 +321,9 @@ def test_the_game_goes_on_if_the_best_prize_cannot_be_saved(monkeypatch, type_in
     out = capsys.readouterr().out
     assert "could not be saved" in out
     assert out.count("You leave with") == 2
+
+
+def test_the_answer_is_shown_after_quitting(type_in, capsys):
+    type_in("q")
+    main.play(GAME)
+    assert f"The answer was {GAME[0]['answer']}." in capsys.readouterr().out

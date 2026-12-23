@@ -173,6 +173,7 @@ def play(questions):
         show_question(number, len(questions), question, prize, safe, lifelines)
         question, choice = ask(question, prize, lifelines)
         if choice == "quit":
+            print(f"The answer was {question['answer']}.")
             return winnings
         if question["options"][choice] == question["answer"]:
             print(f"Correct Answer. {question['fact']}")
