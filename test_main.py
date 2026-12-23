@@ -363,3 +363,12 @@ def test_the_question_can_be_shown_again_when_practising(type_in, capsys):
     type_in("again", "q")
     main.practise(GAME)
     assert capsys.readouterr().out.count(GAME[0]["question"]) == 2
+
+
+def test_the_poll_is_drawn_as_bars(capsys):
+    main.show_poll({"Paris": 75, "Rome": 25, "Oslo": 0})
+    assert capsys.readouterr().out.splitlines() == [
+        "Paris   75%  " + "█" * 15,
+        "Rome    25%  " + "█" * 5,
+        "Oslo     0%",
+    ]

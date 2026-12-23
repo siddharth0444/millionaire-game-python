@@ -97,6 +97,13 @@ def audience_poll(question, left):
     return {option: votes.count(option) for option in options}
 
 
+def show_poll(poll):
+    """Draw the votes as bars, one block for every five people."""
+    width = max(len(option) for option in poll)
+    for option, votes in poll.items():
+        print(f"{option:{width}}  {votes:3}%  {'█' * round(votes / 5)}".rstrip())
+
+
 def phone_a_friend(question, left):
     """Return the option a friend suggests, and whether they are sure of it.
 
@@ -165,8 +172,7 @@ def ask(question, prize, lifelines):
                 opening = "I am sure it is" if sure else "I am only guessing, but maybe"
                 print(f"Your friend says: {opening} {suggestion}.")
             else:
-                for option, votes in audience_poll(question, left).items():
-                    print(f"{votes:3}%  {option}")
+                show_poll(audience_poll(question, left))
         elif options[choice] not in left:
             print("The 50:50 removed that option.")
         else:
