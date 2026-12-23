@@ -216,6 +216,14 @@ def load_best():
         return None
 
 
+def save_best(prize):
+    """Remember the best prize for the next time, if the file can be written."""
+    try:
+        BEST_FILE.write_text(str(prize))
+    except OSError:
+        print("Your best prize could not be saved.")
+
+
 def main():
     best = load_best()
     if best:
@@ -230,7 +238,7 @@ def main():
             print(f"Your best so far is {format_money(max(best, winnings))}")
         if best is None or winnings > best:
             best = winnings
-            BEST_FILE.write_text(str(best))
+            save_best(best)
         if input("\nPress Enter to play again, or q to quit: ").strip().lower() == "q":
             break
 

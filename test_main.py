@@ -312,3 +312,12 @@ def test_practice_has_no_lifelines_and_can_be_stopped(type_in, capsys):
     type_in(correct_letters()[0], "50", "q")
     assert main.practise(GAME) == 1
     assert "no lifelines" in capsys.readouterr().out
+
+
+def test_the_game_goes_on_if_the_best_prize_cannot_be_saved(monkeypatch, type_in, tmp_path, capsys):
+    monkeypatch.setattr(main, "BEST_FILE", tmp_path / "missing" / "best.txt")
+    type_in("q", "", "q", "q")
+    main.main()
+    out = capsys.readouterr().out
+    assert "could not be saved" in out
+    assert out.count("You leave with") == 2
