@@ -138,6 +138,13 @@ QUESTIONS = [
         "fact": "The first book came out in 1997.",
     },
     {
+        "level": 5,
+        "question": "Who wrote 'The Jungle Book'?",
+        "options": ["Ruskin Bond", "R. K. Narayan", "Rudyard Kipling", "Mark Twain"],
+        "answer": "Rudyard Kipling",
+        "fact": "He was born in Mumbai in 1865.",
+    },
+    {
         "level": 6,
         "question": "What is the square root of 64?",
         "options": ["8", "10", "6", "12"],
@@ -157,6 +164,13 @@ QUESTIONS = [
         "options": ["5", "6", "7", "8"],
         "answer": "6",
         "fact": "The cells of a honeycomb are hexagons.",
+    },
+    {
+        "level": 6,
+        "question": "How many degrees do the angles of a triangle add up to?",
+        "options": ["90", "180", "270", "360"],
+        "answer": "180",
+        "fact": "The angles of a four-sided shape add up to 360 degrees.",
     },
     {
         "level": 7,
@@ -180,6 +194,13 @@ QUESTIONS = [
         "fact": "The Incas built it in the 15th century.",
     },
     {
+        "level": 7,
+        "question": "In which country is Istanbul?",
+        "options": ["Greece", "Egypt", "Iran", "Turkey"],
+        "answer": "Turkey",
+        "fact": "The city lies in both Europe and Asia.",
+    },
+    {
         "level": 8,
         "question": "Who painted the Mona Lisa?",
         "options": ["Claude Monet", "Pablo Picasso", "Leonardo da Vinci", "Vincent van Gogh"],
@@ -199,6 +220,13 @@ QUESTIONS = [
         "options": ["Vincent van Gogh", "Edvard Munch", "Paul Cezanne", "Salvador Dali"],
         "answer": "Vincent van Gogh",
         "fact": "He painted it in 1889.",
+    },
+    {
+        "level": 8,
+        "question": "Who painted Guernica?",
+        "options": ["Pablo Picasso", "Salvador Dali", "Joan Miro", "Henri Matisse"],
+        "answer": "Pablo Picasso",
+        "fact": "It shows the bombing of a Spanish town in 1937.",
     },
     {
         "level": 9,
